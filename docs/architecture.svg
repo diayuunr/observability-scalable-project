@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="100%" height="100%" font-family="Segoe UI, Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="blueCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="amberCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#291002"/>
+    </linearGradient>
+    <linearGradient id="emeraldCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="purpleCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+    <linearGradient id="redCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#450a0a"/>
+      <stop offset="100%" stop-color="#2a0707"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <style>
+    .node { cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease; }
+    .node:hover { filter: brightness(1.15); }
+    .title { fill: #f8fafc; font-weight: 700; font-size: 18px; }
+    .subtitle { fill: #94a3b8; font-size: 12px; }
+    .card-title { fill: #f8fafc; font-weight: 700; font-size: 14px; }
+    .card-text { fill: #cbd5e1; font-size: 11.5px; }
+    .badge { font-size: 10px; font-weight: 700; }
+    .edge-label { fill: #e2e8f0; font-size: 11px; font-weight: 600; }
+    .info-box { fill: #0f172a; stroke: #334155; stroke-width: 1.5; }
+    .info-text { fill: #e2e8f0; font-size: 12px; }
+  </style>
+
+  <!-- Background -->
+  <rect width="1120" height="640" rx="14" fill="url(#bgGrad)"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="title">Arsitektur End-to-End Distributed Tracing (Asynchronous Message Broker)</text>
+  <text x="32" y="58" class="subtitle">W3C TraceContext Propagation (traceparent) • OpenTelemetry OTLP gRPC • RabbitMQ + DLQ • Jaeger UI</text>
+
+  <!-- Docker Infrastructure Boundary -->
+  <rect x="370" y="85" width="718" height="445" rx="14" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="386" y="106" fill="#64748b" font-size="11" font-weight="700">DOCKER COMPOSE INFRASTRUCTURE &amp; WORKER PIPELINE</text>
+
+  <!-- 1. HTTP Client -->
+  <g class="node" id="node-client" onclick="showInfo('HTTP Client (curl / Postman)', 'Mengirim HTTP POST /orders dengan payload JSON &amp; header X-API-Key (opsional sesuai konfigurasi) ke Order Service di port 5000.')">
+    <title>Klik untuk detail: HTTP Client</title>
+    <rect x="32" y="140" width="160" height="110" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" filter="url(#shadow)"/>
+    <text x="112" y="172" text-anchor="middle" class="card-title">HTTP Client</text>
+    <text x="112" y="194" text-anchor="middle" class="card-text">curl / Postman</text>
+    <rect x="52" y="210" width="120" height="22" rx="6" fill="#0c4a6e"/>
+    <text x="112" y="225" text-anchor="middle" fill="#38bdf8" class="badge">POST /orders</text>
+  </g>
+
+  <!-- 2. Order Service (Producer) -->
+  <g class="node" id="node-producer" onclick="showInfo('Order Service (Producer)', 'Flask App (:5000) | Service Name: order-service. Membuat Root Span (SpanKind.SERVER) &amp; Child Span (SpanKind.PRODUCER), menyuntikkan W3C traceparent ke AMQP headers via TraceContextTextMapPropagator.inject(), lalu publish ke RabbitMQ.')">
+    <title>Klik untuk detail: Order Service (Producer)</title>
+    <rect x="242" y="120" width="245" height="190" rx="10" fill="url(#blueCard)" stroke="#38bdf8" stroke-width="2" filter="url(#shadow)"/>
+    <text x="260" y="146" class="card-title">Order Service (Producer)</text>
+    <rect x="260" y="156" width="135" height="20" rx="5" fill="#0284c7"/>
+    <text x="327" y="170" text-anchor="middle" fill="#ffffff" class="badge">service: order-service</text>
+    <text x="260" y="196" class="card-text">1. Validasi &amp; Auth Request</text>
+    <text x="260" y="214" class="card-text">2. Root Span: POST /orders</text>
+    <text x="272" y="230" fill="#7dd3fc" font-size="10.5">(SpanKind.SERVER)</text>
+    <text x="260" y="250" class="card-text">3. Span: publish_order_created</text>
+    <text x="272" y="266" fill="#7dd3fc" font-size="10.5">(SpanKind.PRODUCER)</text>
+    <text x="260" y="286" class="card-text">4. Inject W3C traceparent Header</text>
+    <text x="260" y="302" class="card-text">5. Structured JSON Log (trace_id)</text>
+  </g>
+
+  <!-- 3. RabbitMQ Broker -->
+  <g class="node" id="node-rabbitmq" onclick="showInfo('RabbitMQ Message Broker (:5672 / UI :15672)', 'Menyimpan dan meneruskan pesan ke queue order_notifications tanpa mengubah AMQP headers (traceparent). Jika Consumer melakukan basic_nack(requeue=False), RabbitMQ otomatis memindahkan pesan ke Dead Letter Exchange &amp; order_notifications_dlq.')">
+    <title>Klik untuk detail: RabbitMQ Broker</title>
+    <rect x="548" y="120" width="230" height="140" rx="10" fill="url(#amberCard)" stroke="#fbbf24" stroke-width="2" filter="url(#shadow)"/>
+    <text x="566" y="146" class="card-title">RabbitMQ Broker</text>
+    <rect x="566" y="156" width="145" height="20" rx="5" fill="#d97706"/>
+    <text x="638" y="170" text-anchor="middle" fill="#ffffff" class="badge">AMQP :5672 | UI :15672</text>
+    <text x="566" y="198" class="card-text">Queue: order_notifications</text>
+    <text x="566" y="218" class="card-text">Preserve AMQP Headers:</text>
+    <text x="576" y="236" fill="#fde68a" font-size="10.5">traceparent: 00-&lt;trace&gt;-&lt;span&gt;-01</text>
+    <text x="566" y="252" class="card-text">x-dead-letter-exchange enabled</text>
+  </g>
+
+  <!-- 3b. Dead Letter Queue -->
+  <g class="node" id="node-dlq" onclick="showInfo('Dead Letter Queue (DLQ)', 'Queue order_notifications_dlq menampung pesan yang gagal diproses (misal JSON rusak atau simulasi error) setelah di-nack oleh Consumer dengan requeue=False.')">
+    <title>Klik untuk detail: Dead Letter Queue</title>
+    <rect x="548" y="295" width="230" height="84" rx="10" fill="url(#redCard)" stroke="#f87171" stroke-width="2" filter="url(#shadow)"/>
+    <text x="566" y="320" class="card-title">Dead Letter Queue (DLQ)</text>
+    <text x="566" y="340" class="card-text">DLX: order_notifications_dlx</text>
+    <text x="566" y="358" fill="#fca5a5" font-size="11">Queue: order_notifications_dlq</text>
+  </g>
+
+  <!-- 4. Notification Service (Consumer) -->
+  <g class="node" id="node-consumer" onclick="showInfo('Notification Service (Consumer / Worker)', 'Service Name: notification-service. Mengekstrak traceparent dari AMQP headers via TraceContextTextMapPropagator.extract(), membuat Child Span process_notification (SpanKind.CONSUMER), menulis Structured JSON Log berkorelasi trace_id &amp; span_id, serta menangani exception dengan StatusCode.ERROR &amp; routing ke DLQ.')">
+    <title>Klik untuk detail: Notification Service (Consumer)</title>
+    <rect x="835" y="120" width="235" height="215" rx="10" fill="url(#emeraldCard)" stroke="#34d399" stroke-width="2" filter="url(#shadow)"/>
+    <text x="853" y="146" class="card-title">Notification Service</text>
+    <rect x="853" y="156" width="165" height="20" rx="5" fill="#059669"/>
+    <text x="935" y="170" text-anchor="middle" fill="#ffffff" class="badge">service: notification-service</text>
+    <text x="853" y="196" class="card-text">1. Consume AMQP Message</text>
+    <text x="853" y="214" class="card-text">2. Extract W3C traceparent</text>
+    <text x="853" y="232" class="card-text">3. Child Span: process_notification</text>
+    <text x="865" y="248" fill="#6ee7b7" font-size="10.5">(SpanKind.CONSUMER)</text>
+    <text x="853" y="268" class="card-text">4. Structured JSON Log</text>
+    <text x="865" y="284" fill="#6ee7b7" font-size="10.5">(trace_id, span_id, order_id)</text>
+    <text x="853" y="304" class="card-text">5. Exception -&gt; StatusCode.ERROR</text>
+    <text x="865" y="320" fill="#fca5a5" font-size="10.5">record_exception + nack -&gt; DLQ</text>
+  </g>
+
+  <!-- 5. Jaeger Observability -->
+  <g class="node" id="node-jaeger" onclick="showInfo('Jaeger All-in-One (:4317 OTLP gRPC / :16686 UI)', 'Menerima span dari Order Service dan Notification Service melalui OTLP gRPC (:4317), merangkai 3 span ke dalam 1 Trace ID tunggal, dan memvisualisasikan timeline + Tail Latency (P95/P99) di http://localhost:16686.')">
+    <title>Klik untuk detail: Jaeger Tracing</title>
+    <rect x="470" y="420" width="385" height="92" rx="10" fill="url(#purpleCard)" stroke="#c084fc" stroke-width="2" filter="url(#shadow)"/>
+    <text x="490" y="446" class="card-title">Jaeger All-in-One (Observability Backend)</text>
+    <rect x="490" y="456" width="165" height="20" rx="5" fill="#7e22ce"/>
+    <text x="572" y="470" text-anchor="middle" fill="#ffffff" class="badge">OTLP gRPC :4317 | HTTP :4318</text>
+    <rect x="665" y="456" width="168" height="20" rx="5" fill="#581c87"/>
+    <text x="749" y="470" text-anchor="middle" fill="#e9d5ff" class="badge">Web UI: localhost:16686</text>
+    <text x="490" y="498" class="card-text">Trace Hierarchy (3 Spans) • Exception Tags • Queueing Delay &amp; P95/P99</text>
+  </g>
+
+  <!-- Arrows -->
+  <!-- Client -> Order Service -->
+  <line x1="192" y1="195" x2="236" y2="195" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="214" y="185" text-anchor="middle" class="edge-label">HTTP</text>
+
+  <!-- Order Service -> RabbitMQ -->
+  <line x1="487" y1="190" x2="542" y2="190" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <text x="514" y="176" text-anchor="middle" class="edge-label">Publish</text>
+  <text x="514" y="206" text-anchor="middle" fill="#fde68a" font-size="9.5">+Headers</text>
+
+  <!-- RabbitMQ -> Consumer -->
+  <line x1="778" y1="190" x2="829" y2="190" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <text x="803" y="176" text-anchor="middle" class="edge-label">Consume</text>
+
+  <!-- Consumer Error -> DLQ -->
+  <path d="M 835 315 L 784 335" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowRed)"/>
+  <text x="808" y="346" text-anchor="middle" fill="#fca5a5" font-size="10">nack (DLQ)</text>
+
+  <!-- RabbitMQ -> DLQ -->
+  <line x1="663" y1="260" x2="663" y2="289" stroke="#f87171" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowRed)"/>
+
+  <!-- Order Service -> Jaeger (OTLP) -->
+  <path d="M 364 310 L 364 466 L 464 466" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrowPurple)"/>
+  <text x="412" y="456" text-anchor="middle" fill="#d8b4fe" font-size="10.5">OTLP gRPC :4317</text>
+
+  <!-- Consumer -> Jaeger (OTLP) -->
+  <path d="M 952 335 L 952 466 L 861 466" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrowPurple)"/>
+  <text x="907" y="456" text-anchor="middle" fill="#d8b4fe" font-size="10.5">OTLP gRPC :4317</text>
+
+  <!-- Interactive Detail Panel -->
+  <rect x="32" y="550" width="1056" height="68" rx="10" class="info-box"/>
+  <text x="50" y="574" id="detail-title" fill="#38bdf8" font-size="13" font-weight="700">Interaktif: Klik komponen mana saja di atas untuk melihat detail teknis</text>
+  <text x="50" y="598" id="detail-desc" class="info-text">Alur utama: HTTP POST /orders -&gt; Order Service (SERVER + PRODUCER + W3C Inject) -&gt; RabbitMQ -&gt; Notification Service (W3C Extract + CONSUMER) -&gt; Jaeger UI.</text>
+
+  <script type="application/ecmascript"><![CDATA[
+    function showInfo(title, desc) {
+      var t = document.getElementById('detail-title');
+      var d = document.getElementById('detail-desc');
+      if (t) t.textContent = title;
+      if (d) d.textContent = desc;
+    }
+  ]]></script>
+</svg>
